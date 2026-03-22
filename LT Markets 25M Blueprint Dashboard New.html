@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LT Markets — Strategic Blueprint Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0f1e;--card:#111829;--bdr:#1e2a45;--gold:#c9a44e;--gd:rgba(201,164,78,.12);--cyan:#3ecfcf;--cd:rgba(62,207,207,.12);--grn:#34d399;--grd:rgba(52,211,153,.12);--red:#ef4444;--rd:rgba(239,68,68,.12);--prp:#8b7cc8;--pd:rgba(139,124,200,.12);--txt:#e8e4dc;--dim:#7a8599;--wht:#fff;--f:'DM Sans','Helvetica Neue',sans-serif;--m:'DM Mono','Courier New',monospace}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:var(--f);background:var(--bg);color:var(--txt);padding:32px 24px 56px}
+.hdr{text-align:center;margin-bottom:36px}.hdr .eye{font-size:11px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;font-weight:600;margin-bottom:8px}.hdr h1{font-size:28px;font-weight:700;color:var(--wht);letter-spacing:-.5px;margin-bottom:6px}.hdr .eco{font-size:15px;color:var(--gold);font-weight:700;letter-spacing:2.5px;margin:10px 0 8px}.hdr .sub{color:var(--dim);font-size:14px;max-width:760px;margin:0 auto;line-height:1.7}
+.stage-row{display:flex;justify-content:center;gap:8px;margin-bottom:28px;flex-wrap:wrap}.stg{padding:9px 18px;border-radius:20px;font-size:12px;font-weight:600;letter-spacing:.5px}.arr-s{font-size:18px;color:var(--dim);display:flex;align-items:center}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:10px;max-width:1140px;margin:0 auto 28px}.kpi{background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:14px 10px;text-align:center}.kpi .l{font-size:9px;color:var(--dim);letter-spacing:.8px;text-transform:uppercase;font-weight:500}.kpi .v{font-size:18px;font-family:var(--m);font-weight:700;margin-top:3px}.kpi .s{font-size:10px;color:var(--dim);margin-top:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:18px;max-width:1140px;margin:0 auto}.card{background:var(--card);border:1px solid var(--bdr);border-radius:16px;padding:28px;position:relative;overflow:hidden}.card .al{position:absolute;top:0;left:28px;right:28px;height:1px}.card h3{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px}.card.s2{grid-column:span 2}@media(max-width:760px){.card.s2{grid-column:span 1}}
+.bx{border-radius:10px;padding:12px;text-align:center}.bx .l{font-size:9px;color:var(--dim);letter-spacing:.6px;text-transform:uppercase}.bx .v{font-size:16px;font-family:var(--m);font-weight:700;margin-top:3px}.bx .s{font-size:10px;color:var(--dim);margin-top:2px}
+.bars{display:flex;align-items:flex-end;gap:6px;padding:0 4px}.bc{flex:1;display:flex;flex-direction:column;align-items:center}.bt{font-family:var(--m);font-size:10px;color:var(--dim);margin-bottom:3px;white-space:nowrap}.br{width:100%;max-width:52px;border-radius:6px 6px 0 0;transition:height .4s}.bl{font-size:9px;color:var(--dim);margin-top:5px;text-align:center}
+.prog{height:7px;border-radius:4px;background:var(--bdr);overflow:hidden}.pf{height:100%;border-radius:4px;transition:width .5s}
+.flow{display:flex;align-items:center;gap:0;justify-content:center;flex-wrap:wrap;margin:16px 0}.fn{border-radius:10px;padding:12px 16px;text-align:center}.fn .l{font-size:9px;letter-spacing:1.2px;text-transform:uppercase;font-weight:600}.fn .v{font-size:14px;color:var(--wht);font-family:var(--m);font-weight:700;margin-top:3px}.fa{font-size:16px;color:var(--dim);margin:0 6px}
+.tl{position:relative;padding-left:26px}.tl::before{content:'';position:absolute;left:6px;top:4px;bottom:4px;width:2px;background:linear-gradient(var(--gold),var(--cyan),var(--grn),var(--prp))}.ti{position:relative;margin-bottom:18px}.ti .dot{position:absolute;left:-23px;top:3px;width:12px;height:12px;border-radius:50%;border:2px solid;background:var(--card)}.ti .yr{font-size:12px;font-weight:700;font-family:var(--m);margin-bottom:3px}.ti .d{font-size:12px;color:var(--dim);line-height:1.5}.ti .mt{font-family:var(--m);font-size:12px;font-weight:600;margin-top:3px}
+.tabs{display:flex;gap:5px;margin-bottom:16px;flex-wrap:wrap}.tab{padding:8px 14px;border-radius:8px;border:1px solid var(--bdr);background:transparent;cursor:pointer;font-family:var(--f);font-size:11px;font-weight:600;color:var(--dim);transition:all .2s}.tab.on{border-color:var(--gold);background:var(--gd);color:var(--gold)}
+/* Slider */
+.sl-wrap{margin-bottom:18px}.sl-hdr{display:flex;justify-content:space-between;margin-bottom:6px}.sl-lab{color:var(--dim);font-size:12px;letter-spacing:.3px}.sl-val{font-size:14px;font-weight:600;font-family:var(--m)}.sl-track{position:relative;height:7px;border-radius:4px;background:var(--bdr)}.sl-fill{position:absolute;left:0;top:0;height:7px;border-radius:4px;transition:width .15s}.sl-wrap input[type=range]{width:100%;margin-top:-7px;opacity:0;height:24px;cursor:pointer;position:relative;z-index:2}
+.note{font-size:12px;color:var(--dim);line-height:1.5;margin-top:12px}.footer{text-align:center;margin-top:36px;color:var(--dim);font-size:10px;letter-spacing:.5px}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="eye">Livingstone Templeton DMCC · LT Markets</div>
+  <h1>A Regulated Financial Ecosystem Built for Predictable Cash Flow</h1>
+  <div class="eco">TRADE → HOLD → SPEND → SEND</div>
+  <div class="sub">$25M raised. $15M deployed into operations across Africa and MENA from Day 1, $10M secured as LP counterparty capital. FCA, CySEC, and ASIC licence applications filed immediately. Five global offices by Year 2. Full ecosystem by Year 3. $1B+ ARR by Year 5.</div>
+</div>
+<div class="stage-row">
+  <div class="stg" style="background:var(--gd);border:1px solid rgba(201,164,78,.3);color:var(--gold)">$15M DEPLOYED · 2 REGIONAL CENTRES</div><div class="arr-s">→</div>
+  <div class="stg" style="background:var(--cd);border:1px solid rgba(62,207,207,.3);color:var(--cyan)">Y1: $40M REV · FCA + CySEC FILED</div><div class="arr-s">→</div>
+  <div class="stg" style="background:var(--grd);border:1px solid rgba(52,211,153,.3);color:var(--grn)">Y5: $1.44B ARR · 5+ GLOBAL OFFICES</div>
+</div>
+<div class="kpi-row">
+  <div class="kpi"><div class="l">Capital Ask</div><div class="v" style="color:var(--gold)">$25M</div><div class="s">full deployment</div></div>
+  <div class="kpi"><div class="l">Y1 Revenue</div><div class="v" style="color:var(--gold)">$40M</div><div class="s">2 regional centres</div></div>
+  <div class="kpi"><div class="l">Y2 Revenue</div><div class="v" style="color:var(--cyan)">$80M</div><div class="s">4 regional centres</div></div>
+  <div class="kpi"><div class="l">Y3 Revenue</div><div class="v" style="color:var(--cyan)">$240M</div><div class="s">FCA+CySEC live</div></div>
+  <div class="kpi"><div class="l">Y5 ARR</div><div class="v" style="color:var(--grn)">$1.44B</div><div class="s">global scale</div></div>
+  <div class="kpi"><div class="l">Y5 EBITDA</div><div class="v" style="color:var(--grn)">$1.26B</div><div class="s">87% margin</div></div>
+  <div class="kpi"><div class="l">Y5 Cash</div><div class="v" style="color:var(--grn)">$1.68B</div><div class="s">cumulative</div></div>
+  <div class="kpi"><div class="l">MOIC</div><div class="v" style="color:var(--gold)">53.5x</div><div class="s">121.7% IRR</div></div>
+</div>
+<div class="grid">
+
+<!-- ═══ 1. VISION ═══ -->
+<div class="card">
+  <div class="al" style="background:linear-gradient(90deg,transparent,var(--gold),transparent)"></div>
+  <h3 style="color:var(--gold)">1. Vision & Opportunity</h3>
+  <p style="font-size:14px;color:var(--txt);line-height:1.7;margin-bottom:16px">We start where we have already proven we can win — <strong style="color:var(--gold)">Africa, MENA, and emerging markets</strong> where we have 15+ years of deployment history, $400M+ in processed retail deposits, ready-to-go well-trained sales teams, 25,000+ client book, and 500+ IB partners.</p>
+  <div class="flow">
+    <div class="fn" style="background:var(--gd);border:1px solid rgba(201,164,78,.2)"><div class="l" style="color:var(--gold)">Y1: Launch</div><div class="v">Africa + MENA</div></div><div class="fa">→</div>
+    <div class="fn" style="background:var(--cd);border:1px solid rgba(62,207,207,.2)"><div class="l" style="color:var(--cyan)">Y2: Expand</div><div class="v">LATAM + ASEAN</div></div><div class="fa">→</div>
+    <div class="fn" style="background:var(--grd);border:1px solid rgba(52,211,153,.2)"><div class="l" style="color:var(--grn)">Y3: Ecosystem</div><div class="v">UK · EU · AU</div></div>
+  </div>
+  <p style="font-size:14px;color:var(--txt);line-height:1.7;margin-bottom:16px">Beginning with a FX/CFD brokerage, we are building a <strong style="color:var(--wht)">financial ecosystem for our users</strong>, starting from proven grounds in emerging markets and earning our way into every major market — launching with Lagos and Dubai, scaling to 5 offices by Year 2 (adding London, Limassol, Melbourne), with FCA and CySEC applications filed from Day 1 and full ecosystem deployment by Year 3.</p>
+  <div style="padding:14px;background:var(--gd);border-radius:10px;text-align:center">
+    <div style="font-size:10px;color:var(--dim);letter-spacing:1.2px;text-transform:uppercase">The Endgame</div>
+    <div style="font-size:16px;color:var(--gold);font-weight:700;letter-spacing:2px;margin-top:4px">TRADE → HOLD → SPEND → SEND</div>
+    <div style="font-size:11px;color:var(--dim);margin-top:4px">Brokerage → savings → cards → cross-border transfers → FX markup</div>
+  </div>
+</div>
+
+<!-- ═══ 2. Y1 REVENUE ═══ -->
+<div class="card">
+  <div class="al" style="background:linear-gradient(90deg,transparent,var(--cyan),transparent)"></div>
+  <h3 style="color:var(--cyan)">2. Year 1 Revenue: How We Get to $40M</h3>
+  <p style="font-size:13px;color:var(--dim);margin-bottom:16px">Two revenue engines running simultaneously on $25M deployed capital across 2 regional centres.</p>
+
+  <!-- Engine 1 -->
+  <div style="background:var(--gd);border-radius:12px;padding:16px;margin-bottom:14px">
+    <div style="font-size:11px;color:var(--gold);font-weight:600;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:12px">Engine 1: Client Deposits (B-Book) — $27.3M</div>
+    <div style="display:flex;align-items:flex-end;gap:8px;height:120px;margin-bottom:14px">
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center"><div style="font-family:var(--m);font-size:11px;color:var(--gold);margin-bottom:4px">$42.0M</div><div style="width:100%;max-width:60px;height:100px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--gold),rgba(201,164,78,.3))"></div><div style="font-size:10px;color:var(--dim);margin-top:6px;text-align:center">Gross Deposits</div></div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center"><div style="font-family:var(--m);font-size:11px;color:var(--red);margin-bottom:4px">-$14.7M</div><div style="width:100%;max-width:60px;height:35px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--red),rgba(239,68,68,.3))"></div><div style="font-size:10px;color:var(--dim);margin-top:6px;text-align:center">Withdrawals 35%</div></div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center"><div style="font-family:var(--m);font-size:11px;color:var(--grn);margin-bottom:4px">$27.3M</div><div style="width:100%;max-width:60px;height:65px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--grn),rgba(52,211,153,.3))"></div><div style="font-size:10px;color:var(--dim);margin-top:6px;text-align:center">Net B-Book 65%</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+      <div class="bx" style="background:rgba(201,164,78,.07)"><div class="l">B-Book Rate</div><div class="v" style="color:var(--gold)">65%</div><div class="s">vs 90% industry</div></div>
+      <div class="bx" style="background:rgba(201,164,78,.07)"><div class="l">Monthly Deposits</div><div class="v" style="color:var(--gold)">$3.5M</div><div class="s">2 regional centres</div></div>
+      <div class="bx" style="background:rgba(62,207,207,.07)"><div class="l">Proven (Case B)</div><div class="v" style="color:var(--cyan)">$12.88M</div><div class="s">INFINOX Africa 1yr 1 office</div></div>
+    </div>
+  </div>
+
+  <!-- Engine 2 -->
+  <div style="background:var(--cd);border-radius:12px;padding:16px;margin-bottom:14px">
+    <div style="font-size:11px;color:var(--cyan);font-weight:600;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:10px">Engine 2: Spread & Dealing Desk — $12.8M</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+      <div class="bx" style="background:rgba(62,207,207,.06)"><div class="l">Starting Volume</div><div class="v" style="color:var(--cyan)">40,000</div><div class="s">lots/month</div></div>
+      <div class="bx" style="background:rgba(62,207,207,.06)"><div class="l">MoM Growth</div><div class="v" style="color:var(--cyan)">15%</div><div class="s">compound</div></div>
+      <div class="bx" style="background:rgba(62,207,207,.06)"><div class="l">STP/DD Split</div><div class="v" style="color:var(--cyan)">80/20</div><div class="s">A-Book / B-Book</div></div>
+    </div>
+  </div>
+
+  <!-- Total -->
+  <div style="text-align:center;padding:14px;background:var(--grd);border-radius:12px">
+    <div style="font-size:10px;color:var(--dim);letter-spacing:1.5px;text-transform:uppercase">Year 1 Total Revenue</div>
+    <div style="font-size:30px;font-family:var(--m);font-weight:700;color:var(--grn);margin-top:4px">$40.1M</div>
+    <div style="font-size:12px;color:var(--grn)">$27.3M deposits + $12.8M spread/DD</div>
+  </div>
+  <div class="note">Our proven track record delivered $320M+ in deposits over 9 years — <strong style="color:var(--wht)">averaging $2.96M/month from a single office</strong> on a fraction of the capital we are now deploying. With $25M, 2 regional centres, and a full operational team, $3.5M/month is well within our demonstrated capability.</div>
+</div>
+
+<!-- ═══ 3. INTERACTIVE DESK RISK ═══ -->
+<div class="card s2">
+  <div class="al" style="background:linear-gradient(90deg,transparent,var(--red),transparent)"></div>
+  <h3 style="color:var(--red)">3. Interactive Desk Risk Profile — Protecting the $10M LP Margin</h3>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px" id="riskModule">
+    <!-- Left: Interactive Controls -->
+    <div>
+      <div style="font-size:11px;color:var(--dim);letter-spacing:1px;text-transform:uppercase;font-weight:500;margin-bottom:12px">Adjust Parameters</div>
+      <div id="sliders"></div>
+      <!-- SL Regime Toggle -->
+      <div style="font-size:11px;color:var(--dim);letter-spacing:.8px;text-transform:uppercase;font-weight:500;margin:14px 0 8px">Stop-Loss Regime (Market Volatility)</div>
+      <div style="display:flex;gap:6px;margin-bottom:16px" id="slBtns"></div>
+      <!-- Computed Risk Metrics -->
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px" id="riskMetrics"></div>
+    </div>
+    <!-- Right: Gauge + Stack -->
+    <div>
+      <div style="font-size:11px;color:var(--dim);letter-spacing:1px;text-transform:uppercase;font-weight:500;margin-bottom:8px">Capital Utilisation</div>
+      <div style="display:flex;flex-direction:column;align-items:center;margin-bottom:14px">
+        <svg viewBox="0 0 200 200" width="170" height="170" id="capGauge"></svg>
+        <div style="display:flex;gap:16px;margin-top:6px" id="capStats"></div>
+      </div>
+      <div style="font-size:11px;color:var(--dim);letter-spacing:1px;text-transform:uppercase;font-weight:500;margin-bottom:8px">Five-Layer Risk Stack</div>
+      <div id="riskStack"></div>
+    </div>
+  </div>
+  <!-- Worst Case Row -->
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-top:16px" id="worstCase"></div>
+  <div class="note" id="riskNote"></div>
+</div>
+
+<!-- ═══ 4. 5-YEAR TRAJECTORY ═══ -->
+<div class="card s2">
+  <div class="al" style="background:linear-gradient(90deg,transparent,var(--grn),transparent)"></div>
+  <h3 style="color:var(--grn)">4. 5-Year Trajectory — $25M Deployed → $1.44B ARR</h3>
+  <div class="tabs" id="trajTabs"><button class="tab on" data-t="0">Revenue & Income</button><button class="tab" data-t="1">Margins & Cash</button><button class="tab" data-t="2">Full Table</button></div>
+  <div id="trajC"></div>
+</div>
+
+<!-- ═══ 5. GTM ═══ -->
+<div class="card s2">
+  <div class="al" style="background:linear-gradient(90deg,transparent,var(--prp),transparent)"></div>
+  <h3 style="color:var(--prp)">5. Year 1 Go-To-Market Strategy</h3>
+  <div class="tabs" id="gtmTabs"><button class="tab on" data-t="0">First 1,000 Clients</button><button class="tab" data-t="1">Scale to 100K+</button><button class="tab" data-t="2">Channel Mix</button></div>
+  <div id="gtmC"></div>
+</div>
+
+<!-- ═══ 6. EXPANSION ═══ -->
+<div class="card">
+  <div class="al" style="background:linear-gradient(90deg,transparent,var(--cyan),transparent)"></div>
+  <h3 style="color:var(--cyan)">6. Global Expansion Sequence</h3>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="background:var(--gd);border-radius:10px;padding:14px"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:11px;color:var(--gold);font-weight:600;letter-spacing:.8px;text-transform:uppercase">Y1: Launch Markets</span><span style="font-size:11px;color:var(--gold);font-family:var(--m);font-weight:600">$40M</span></div><p style="font-size:12px;color:var(--txt);margin-top:6px;line-height:1.5">Africa + MENA + FSCA. FSC + SCA live. FCA + CySEC filed. Lagos + Dubai offices. $10M LP margin deployed.</p><div class="prog" style="margin-top:8px"><div class="pf" style="width:100%;background:var(--gold)"></div></div></div>
+    <div style="background:var(--cd);border-radius:10px;padding:14px"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:11px;color:var(--cyan);font-weight:600;letter-spacing:.8px;text-transform:uppercase">Y2: Global Expansion</span><span style="font-size:11px;color:var(--cyan);font-family:var(--m);font-weight:600">$80M</span></div><p style="font-size:12px;color:var(--txt);margin-top:6px;line-height:1.5">LATAM + ASEAN entry. 5 jurisdictions. 4 regional centres + London, Limassol, Melbourne offices. FCA + CySEC nearing approval.</p><div class="prog" style="margin-top:8px"><div class="pf" style="width:75%;background:var(--cyan)"></div></div></div>
+    <div style="background:var(--grd);border-radius:10px;padding:14px"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:11px;color:var(--grn);font-weight:600;letter-spacing:.8px;text-transform:uppercase">Y3: Ecosystem + Tier-1 Licences</span><span style="font-size:11px;color:var(--grn);font-family:var(--m);font-weight:600">$240M</span></div><p style="font-size:12px;color:var(--txt);margin-top:6px;line-height:1.5">FCA + CySEC + ASIC live. UK, EU, AU clients. Full TRADE→HOLD→SPEND→SEND ecosystem deployed. $2K+ avg deposits.</p><div class="prog" style="margin-top:8px"><div class="pf" style="width:50%;background:var(--grn)"></div></div></div>
+    <div style="background:var(--pd);border-radius:10px;padding:14px"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:11px;color:var(--prp);font-weight:600;letter-spacing:.8px;text-transform:uppercase">Y4-5: $1B+ ARR</span><span style="font-size:11px;color:var(--prp);font-family:var(--m);font-weight:600">$721M → $1.44B</span></div><p style="font-size:12px;color:var(--txt);margin-top:6px;line-height:1.5">8+ jurisdictions. 250K+ clients. Savings NIM 3%, card interchange, FX markup, cross-border transfers at scale.</p><div class="prog" style="margin-top:8px"><div class="pf" style="width:25%;background:var(--prp)"></div></div></div>
+  </div>
+</div>
+
+<!-- ═══ 7. MOAT ═══ -->
+<div class="card">
+  <div class="al" style="background:linear-gradient(90deg,transparent,var(--grn),transparent)"></div>
+  <h3 style="color:var(--grn)">7. Competitive Moat</h3>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <div style="display:flex;align-items:center;gap:10px"><div style="width:32px;height:32px;border-radius:50%;background:var(--gd);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">⚖</div><div><div style="font-size:12px;color:var(--gold);font-weight:600">Regulatory</div><div style="font-size:11px;color:var(--dim)">5+ jurisdictions — years of barrier to entry per licence</div></div></div>
+    <div style="display:flex;align-items:center;gap:10px"><div style="width:32px;height:32px;border-radius:50%;background:var(--cd);border:2px solid var(--cyan);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">⚙</div><div><div style="font-size:12px;color:var(--cyan);font-weight:600">Operational</div><div style="font-size:11px;color:var(--dim)">5 offices, local banking, mobile money, payment rails</div></div></div>
+    <div style="display:flex;align-items:center;gap:10px"><div style="width:32px;height:32px;border-radius:50%;background:var(--grd);border:2px solid var(--grn);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">⟨⟩</div><div><div style="font-size:12px;color:var(--grn);font-weight:600">Technology</div><div style="font-size:11px;color:var(--dim)">Proprietary Rebasive dual-rail architecture</div></div></div>
+    <div style="display:flex;align-items:center;gap:10px"><div style="width:32px;height:32px;border-radius:50%;background:var(--pd);border:2px solid var(--prp);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">⬡</div><div><div style="font-size:12px;color:var(--prp);font-weight:600">Distribution</div><div style="font-size:11px;color:var(--dim)">500+ IBs, 25K+ clients Day 1 — self-reinforcing flywheel</div></div></div>
+    <div style="display:flex;align-items:center;gap:10px"><div style="width:32px;height:32px;border-radius:50%;background:var(--rd);border:2px solid var(--red);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">★</div><div><div style="font-size:12px;color:var(--red);font-weight:600">Experience</div><div style="font-size:11px;color:var(--dim)">6 deployments, $400M+ deposits, 100+ combined years</div></div></div>
+  </div>
+</div>
+
+<!-- ═══ 8. ROADMAP ═══ -->
+<div class="card s2">
+  <div class="al" style="background:linear-gradient(90deg,transparent,var(--gold),transparent)"></div>
+  <h3 style="color:var(--gold)">8. Roadmap: Full Deployment → Global Scale → $1B+ ARR</h3>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+    <div class="tl">
+      <div class="ti"><div class="dot" style="border-color:var(--gold)"></div><div class="yr" style="color:var(--gold)">Y1 — LAUNCH ($25M DEPLOYED)</div><div class="d">FSC + SCA live. FSCA filed. FCA + CySEC applications filed immediately. 2 regional offices (Lagos + Dubai). $10M LP margin. 25K clients + 500 IBs migrate.</div><div class="mt" style="color:var(--gold)">$40M Rev · $25.3M EBITDA · 63% margin</div></div>
+      <div class="ti"><div class="dot" style="border-color:var(--cyan)"></div><div class="yr" style="color:var(--cyan)">Y2 — SCALE GLOBALLY</div><div class="d">5 jurisdictions, 5 offices (London, Limassol, Melbourne added). $7M/mo deposits. LATAM + ASEAN operational. FCA + CySEC nearing approval.</div><div class="mt" style="color:var(--cyan)">$80M Rev · $66M EBITDA · 82% margin</div></div>
+    </div>
+    <div class="tl">
+      <div class="ti"><div class="dot" style="border-color:var(--grn)"></div><div class="yr" style="color:var(--grn)">Y3 — ECOSYSTEM + TIER-1 LICENCES</div><div class="d">FCA + CySEC + ASIC live. UK, EU, AU clients onboarding. Full TRADE→HOLD→SPEND→SEND ecosystem deployed.</div><div class="mt" style="color:var(--grn)">$240M Rev · $207M EBITDA · $216M cash</div></div>
+      <div class="ti"><div class="dot" style="border-color:var(--prp)"></div><div class="yr" style="color:var(--prp)">Y4-5 — $1B+ ARR</div><div class="d">8+ jurisdictions, 250K+ clients. Savings, cards, transfers, FX markup all at scale. $1.68B cumulative cash.</div><div class="mt" style="color:var(--prp)">$1.44B Rev · $1.26B EBITDA · 87% margin</div></div>
+      <div style="margin-top:10px;padding:14px;background:var(--gd);border-radius:10px;border:1px solid rgba(201,164,78,.2)">
+        <div style="font-size:10px;color:var(--gold);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Use of Funds ($25M)</div>
+        <p style="font-size:12px;color:var(--txt);line-height:1.6"><strong style="color:var(--wht)">40% — $10M:</strong> LP / Counterparty Margin<br><strong style="color:var(--wht)">34% — $8.6M:</strong> Licensing, Technology & Payments<br><strong style="color:var(--wht)">26% — $6.4M:</strong> Operations, Marketing & Dealing Desk</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 9. LEADERSHIP -->
+<div class="card s2">
+  <div class="al" style="background:linear-gradient(90deg,transparent,var(--cyan),transparent)"></div>
+  <h3 style="color:var(--cyan)">9. Leadership — 6 Deployments · $400M+ Deposits · 100+ Years Combined</h3>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px">
+    <div style="background:var(--gd);border-radius:10px;padding:14px;text-align:center"><div style="font-size:13px;color:var(--wht);font-weight:700">James Blackwood-Murray</div><div style="font-size:10px;color:var(--gold);font-weight:600;margin-top:3px">CEO · 15+ yrs FX/CFD, AI & Payments</div></div>
+    <div style="background:var(--cd);border-radius:10px;padding:14px;text-align:center"><div style="font-size:13px;color:var(--wht);font-weight:700">David Onaolapo</div><div style="font-size:10px;color:var(--cyan);font-weight:600;margin-top:3px">COO · 20+ yrs trading infra</div></div>
+    <div style="background:var(--grd);border-radius:10px;padding:14px;text-align:center"><div style="font-size:13px;color:var(--wht);font-weight:700">Corey Turner</div><div style="font-size:10px;color:var(--grn);font-weight:600;margin-top:3px">CEO LT Wealth · 25+ yrs</div></div>
+    <div style="background:var(--pd);border-radius:10px;padding:14px;text-align:center"><div style="font-size:13px;color:var(--wht);font-weight:700">Max Shavit</div><div style="font-size:10px;color:var(--prp);font-weight:600;margin-top:3px">Chief Dealer · 15+ yrs</div></div>
+    <div style="background:var(--gd);border-radius:10px;padding:14px;text-align:center"><div style="font-size:13px;color:var(--wht);font-weight:700">Lenin Manirajah</div><div style="font-size:10px;color:var(--gold);font-weight:600;margin-top:3px">Dir. Commercial · 12+ yrs</div></div>
+    <div style="background:var(--cd);border-radius:10px;padding:14px;text-align:center"><div style="font-size:13px;color:var(--wht);font-weight:700">Luke Broadbent</div><div style="font-size:10px;color:var(--cyan);font-weight:600;margin-top:3px">Dir. Sales · 15 yrs</div></div>
+  </div>
+</div>
+</div>
+<div class="footer">Livingstone Templeton DMCC | Confidential | For Qualified Investors Only | lenin@livingstonetempleton.com | +61 428 103 331</div>
+
+<script>
+/* ═══ HELPERS ═══ */
+const fmt=n=>{if(n>=1e9)return'$'+(n/1e9).toFixed(2)+'B';if(n>=1e6)return'$'+(n/1e6).toFixed(1)+'M';if(n>=1e3)return'$'+(n/1e3).toFixed(1)+'K';return'$'+n.toLocaleString()};
+const fN=n=>n.toLocaleString();
+function mkBar(d,h){const mx=Math.max(...d.map(x=>x.v));return d.map(x=>`<div class="bc"><div class="bt">${x.t}</div><div class="br" style="height:${(x.v/mx)*(h-32)}px;background:linear-gradient(180deg,${x.c},${x.c}66)"></div><div class="bl">${x.l}</div></div>`).join('')}
+
+/* ═══ 3. INTERACTIVE DESK RISK — Calibrated from Risk Sheet ═══ */
+/* XAU/USD: Gold $4850/oz, 100oz/lot, $10/pip/lot, 200x leverage, $2425 margin/lot */
+/* Design capacity: $10M at 100% = 200,000 lots/month (10,000 daily × 20 days) */
+/* Formula: daily_vol = (equity × capUtil%) / 1000, monthly = daily × 20 */
+
+const R={equity:10000000,capUtil:20,dailyTrades:20,ddPct:3.5,sl:15};
+const pipVal=10, marginPerLot=2425, revPerLot=18;
+const slModes=[{label:'Normal (15 pip)',sl:15,color:'#34d399',desc:'Standard conditions — 15 pip stop loss'},{label:'Tight (7 pip)',sl:7,color:'#3ecfcf',desc:'Low volatility — 7 pip tight stops'},{label:'Wide (35 pip)',sl:35,color:'#ef4444',desc:'High volatility — 35 pip wide stops'}];
+let slMode=0;
+
+// Derived values (auto-calculated)
+function calc(){
+  const eq=R.equity, cu=R.capUtil/100, dt=R.dailyTrades, dd=R.ddPct/100, sl=slModes[slMode].sl;
+  const utilCap=eq*cu;
+  const dailyVol=utilCap/1000;
+  const monthlyVol=dailyVol*20;
+  const lotsPerTrade=dailyVol/dt;
+  const designCap=(eq*1)/1000*20; // 100% util = design capacity
+  const utilPct=(monthlyVol/designCap)*100;
+  const marginPerTrade=lotsPerTrade*marginPerLot;
+  const riskPerTrade=sl*pipVal*lotsPerTrade;
+  const riskPct=(riskPerTrade/eq)*100;
+  const dailyLimit=eq*dd;
+  const dailyMaxDD=dt*riskPerTrade;
+  const ddPctOfDeposit=(dailyMaxDD/eq)*100;
+  const maxTradesBeforeHalt=riskPerTrade>0?Math.floor(dailyLimit/riskPerTrade):0;
+  const daysToDeplete=dailyLimit>0?Math.floor(eq/dailyLimit):999;
+  const dailyRev=dailyVol*revPerLot;
+  const monthlyRev=monthlyVol*revPerLot;
+  const annualRev=monthlyRev*12;
+  return{utilCap,dailyVol,monthlyVol,lotsPerTrade,designCap,utilPct,marginPerTrade,riskPerTrade,riskPct,dailyLimit,dailyMaxDD,ddPctOfDeposit,maxTradesBeforeHalt,daysToDeplete,dailyRev,monthlyRev,annualRev,sl};
+}
+
+function mkSlider(id,label,key,min,max,step,unit,color){
+  const w=document.createElement('div');w.className='sl-wrap';
+  w.innerHTML=`<div class="sl-hdr"><span class="sl-lab">${label}</span><span class="sl-val" style="color:${color}" id="sv-${id}"></span></div><div class="sl-track"><div class="sl-fill" id="sf-${id}"></div></div><input type="range" min="${min}" max="${max}" step="${step}" value="${R[key]}" id="si-${id}">`;
+  document.getElementById('sliders').appendChild(w);
+  const inp=document.getElementById('si-'+id);
+  inp.addEventListener('input',function(){R[key]=parseFloat(this.value);renderRisk()});
+  inp._m={min,max,unit,color,key,id};
+}
+function updSlider(id){
+  const inp=document.getElementById('si-'+id);if(!inp)return;const m=inp._m;
+  const pct=((R[m.key]-m.min)/(m.max-m.min))*100;
+  const v=m.key==='equity'?fmt(R[m.key]):fN(R[m.key]);
+  document.getElementById('sv-'+id).textContent=v+(m.unit||'');
+  const f=document.getElementById('sf-'+id);f.style.width=pct+'%';f.style.background=`linear-gradient(90deg,${m.color}88,${m.color})`;
+}
+
+function renderRisk(){
+  const c=calc();
+
+  // SL buttons
+  document.getElementById('slBtns').innerHTML=slModes.map((m,i)=>`<button onclick="slMode=${i};renderRisk()" style="flex:1;padding:10px 8px;border-radius:8px;border:1px solid ${i===slMode?m.color:'#1e2a45'};background:${i===slMode?m.color+'18':'transparent'};cursor:pointer;font-family:var(--f);font-size:12px;font-weight:600;color:${i===slMode?m.color:'#7a8599'};transition:all .2s">${m.label}</button>`).join('');
+
+  // Computed outputs
+  const gc=c.riskPct>2?'#ef4444':'#3ecfcf';
+  document.getElementById('riskMetrics').innerHTML=`
+    <div class="bx" style="background:${gc}15"><div class="l">Lots / Trade</div><div class="v" style="color:${gc}">${c.lotsPerTrade.toFixed(1)}</div><div class="s">${fN(Math.round(c.dailyVol))} daily ÷ ${R.dailyTrades} trades</div></div>
+    <div class="bx" style="background:${gc}15"><div class="l">Margin / Trade</div><div class="v" style="color:${gc}">${fmt(c.marginPerTrade)}</div><div class="s">${c.lotsPerTrade.toFixed(1)} × $2,425/lot</div></div>
+    <div class="bx" style="background:${gc}15"><div class="l">Risk / Trade</div><div class="v" style="color:${gc}">${fmt(c.riskPerTrade)}</div><div class="s">${c.sl}pip × $10 × ${c.lotsPerTrade.toFixed(1)} lots</div></div>
+    <div class="bx" style="background:${gc}15"><div class="l">Risk % of Equity</div><div class="v" style="color:${gc}">${c.riskPct.toFixed(3)}%</div><div class="s">per trade</div></div>
+    <div class="bx" style="background:var(--rd)"><div class="l">Daily Max DD</div><div class="v" style="color:var(--red)">${fmt(c.dailyMaxDD)}</div><div class="s">${R.dailyTrades} trades × ${fmt(c.riskPerTrade)}</div></div>
+    <div class="bx" style="background:var(--rd)"><div class="l">DD % of Deposit</div><div class="v" style="color:var(--red)">${c.ddPctOfDeposit.toFixed(3)}%</div><div class="s">at ${c.sl} pip SL</div></div>
+    <div class="bx" style="background:var(--grd)"><div class="l">Daily Revenue</div><div class="v" style="color:var(--grn)">${fmt(c.dailyRev)}</div><div class="s">${fN(Math.round(c.dailyVol))} lots × $18</div></div>
+    <div class="bx" style="background:var(--grd)"><div class="l">Annual Revenue</div><div class="v" style="color:var(--grn)">${fmt(c.annualRev)}</div><div class="s">${fN(Math.round(c.monthlyVol))} lots/mo × 12</div></div>`;
+
+  // Gauge — now driven by capUtil slider
+  const circ=2*Math.PI*78;
+  const uPct=R.capUtil;
+  document.getElementById('capGauge').innerHTML=`
+    <circle cx="100" cy="100" r="78" fill="none" stroke="#1e2a45" stroke-width="18"/>
+    <circle cx="100" cy="100" r="78" fill="none" stroke="#3ecfcf" stroke-width="18" stroke-dasharray="${(uPct/100)*circ} ${circ}" stroke-dashoffset="${circ*0.25}" stroke-linecap="round" style="transition:stroke-dasharray .5s"/>
+    <text x="100" y="90" text-anchor="middle" fill="#fff" font-size="28" font-family="var(--m)" font-weight="700">${uPct}%</text>
+    <text x="100" y="108" text-anchor="middle" fill="#7a8599" font-size="9" font-family="var(--f)" letter-spacing="0.8">UTILISED</text>`;
+
+  document.getElementById('capStats').innerHTML=`
+    <div style="text-align:center"><div style="font-family:var(--m);font-size:15px;font-weight:700;color:#3ecfcf">${fN(Math.round(c.monthlyVol))}</div><div style="font-size:9px;color:#7a8599">ACTIVE lots/mo</div></div>
+    <div style="text-align:center"><div style="font-family:var(--m);font-size:15px;font-weight:700;color:#7a8599">${fN(Math.round(c.designCap))}</div><div style="font-size:9px;color:#7a8599">CAPACITY lots/mo</div></div>
+    <div style="text-align:center"><div style="font-family:var(--m);font-size:15px;font-weight:700;color:#34d399">${(100-uPct)}%</div><div style="font-size:9px;color:#7a8599">BUFFER</div></div>`;
+
+  // Risk stack
+  const sm=slModes[slMode];
+  document.getElementById('riskStack').innerHTML=[
+    {n:'1',t:'Stop Loss: '+c.sl+' pips',d:sm.desc,c:sm.color},
+    {n:'2',t:'Limited Duration',d:'Intraday execution. No overnight unless hedged.',c:'#3ecfcf'},
+    {n:'3',t:'Daily Trade Cap: '+R.dailyTrades,d:'System-enforced maximum. Human override blocked.',c:'#8b7cc8'},
+    {n:'4',t:'Daily DD: '+c.ddPctOfDeposit.toFixed(3)+'%',d:fmt(c.dailyMaxDD)+' max DD at '+c.sl+' pip SL.',c:'#ef4444'},
+    {n:'5',t:uPct+'% Capital Utilisation',d:fN(Math.round(c.monthlyVol))+' of '+fN(Math.round(c.designCap))+' design capacity.',c:'#34d399'},
+  ].map(r=>`<div style="display:flex;align-items:center;gap:8px;background:${r.c}12;border-radius:8px;padding:8px 10px;border-left:3px solid ${r.c};margin-bottom:5px"><div style="font-family:var(--m);font-size:18px;color:${r.c};font-weight:700;min-width:26px;text-align:center">${r.n}</div><div><div style="font-size:11px;color:${r.c};font-weight:600">${r.t}</div><div style="font-size:10px;color:#7a8599">${r.d}</div></div></div>`).join('');
+
+  // Worst case
+  const maxWeekly=c.dailyMaxDD*5;
+  const daysToWipe=c.dailyMaxDD>0?Math.floor(R.equity/c.dailyMaxDD):999;
+  document.getElementById('worstCase').innerHTML=`
+    <div class="bx" style="background:var(--rd)"><div class="l">Max Daily Loss</div><div class="v" style="color:var(--red)">${fmt(c.dailyMaxDD)}</div><div class="s">${R.dailyTrades} × ${fmt(c.riskPerTrade)}</div></div>
+    <div class="bx" style="background:var(--rd)"><div class="l">Max Weekly Loss</div><div class="v" style="color:var(--red)">${fmt(maxWeekly)}</div><div class="s">5 days × ${fmt(c.dailyMaxDD)}</div></div>
+    <div class="bx" style="background:var(--grd)"><div class="l">Trading Days to Deplete</div><div class="v" style="color:var(--grn)">${daysToWipe}</div><div class="s">consecutive worst-case</div></div>
+    <div class="bx" style="background:var(--grd)"><div class="l">Daily Revenue Recovery</div><div class="v" style="color:var(--grn)">${fmt(c.dailyRev)}</div><div class="s">${fN(Math.round(c.dailyVol))} lots × $18/lot</div></div>`;
+
+  document.getElementById('riskNote').innerHTML=`The desk operates at just <strong style="color:#fff">${uPct}% of system capacity</strong> — meaning <strong style="color:#fff">${100-uPct}% remains as an unused safety buffer</strong> at all times. Even in an absolute worst-case scenario where every single trade hits its ${c.sl}-pip stop loss across all ${R.dailyTrades} daily trades, the maximum drawdown is <strong style="color:#fff">${fmt(c.dailyMaxDD)}</strong> — just <strong style="color:#fff">${c.ddPctOfDeposit.toFixed(3)}%</strong> of the ${fmt(R.equity)} margin account. To put that in perspective: it would take <strong style="color:#fff">${daysToWipe} consecutive days of maximum loss with zero winning trades</strong> to deplete the account — a scenario that is operationally impossible given that the desk runs proprietary strategies with a <strong style="color:#fff">70%+ historical win rate</strong>, meaning the vast majority of trades close profitably before stops are reached, and spread markup revenue of <strong style="color:#fff">${fmt(c.dailyRev)}/day (${fmt(c.annualRev)}/year)</strong> flows in on every executed trade regardless of whether the trade wins or loses. The margin account is not at risk — it is protected by five independent containment layers, an ${100-uPct}% capacity buffer, and a revenue engine that replenishes daily.`;
+
+  ['equity','capUtil','dailyTrades','ddPct'].forEach(k=>updSlider(k));
+}
+
+// Init sliders — calibrated from risk sheet
+mkSlider('equity','Account Equity (LP Margin)','equity',250000,10000000,50000,'','#3ecfcf');
+mkSlider('capUtil','Capital Utilisation %','capUtil',5,100,5,'%','#c9a44e');
+mkSlider('dailyTrades','Daily Trades','dailyTrades',5,30,1,' trades','#8b7cc8');
+mkSlider('ddPct','Daily Drawdown Limit','ddPct',1,10,0.5,'%','#ef4444');
+renderRisk();
+
+/* ═══ 4. TRAJECTORY TABS ═══ */
+const TJ=[
+`<div style="font-size:11px;color:var(--dim);letter-spacing:.8px;text-transform:uppercase;font-weight:500;margin-bottom:8px">Revenue — $25M Full Deployment</div>
+<div class="bars" style="height:160px">${mkBar([{l:'Y1',v:40,c:'#c9a44e',t:'$40M'},{l:'Y2',v:80,c:'#3ecfcf',t:'$80M'},{l:'Y3',v:240,c:'#3ecfcf',t:'$240M'},{l:'Y4',v:721,c:'#34d399',t:'$721M'},{l:'Y5',v:1443,c:'#34d399',t:'$1.44B'}],160)}</div>
+<div style="font-size:11px;color:var(--dim);letter-spacing:.8px;text-transform:uppercase;font-weight:500;margin:14px 0 8px">Net Income</div>
+<div class="bars" style="height:130px">${mkBar([{l:'Y1',v:18.7,c:'#c9a44e',t:'$18.7M'},{l:'Y2',v:53,c:'#3ecfcf',t:'$53M'},{l:'Y3',v:170,c:'#3ecfcf',t:'$170M'},{l:'Y4',v:540,c:'#34d399',t:'$540M'},{l:'Y5',v:1041,c:'#34d399',t:'$1.04B'}],130)}</div>`,
+
+`<div style="font-size:11px;color:var(--dim);letter-spacing:.8px;text-transform:uppercase;font-weight:500;margin-bottom:10px">EBITDA Margin Expansion</div>
+<div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
+${[{y:'Year 1',m:63.2,c:'var(--gold)'},{y:'Year 2',m:82.3,c:'var(--cyan)'},{y:'Year 3',m:86.2,c:'var(--cyan)'},{y:'Year 4',m:89.8,c:'var(--grn)'},{y:'Year 5',m:87.4,c:'var(--grn)'}].map(d=>`<div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span style="color:var(--dim)">${d.y}</span><span style="color:${d.c};font-family:var(--m);font-weight:700">${d.m}%</span></div><div class="prog"><div class="pf" style="width:${d.m}%;background:${d.c}"></div></div></div>`).join('')}
+</div>
+<div style="font-size:11px;color:var(--dim);letter-spacing:.8px;text-transform:uppercase;font-weight:500;margin-bottom:8px">Cumulative Cash</div>
+<div class="bars" style="height:130px">${mkBar([{l:'Y1',v:24,c:'#3ecfcf',t:'$24M'},{l:'Y2',v:70,c:'#3ecfcf',t:'$70M'},{l:'Y3',v:216,c:'#34d399',t:'$216M'},{l:'Y4',v:718,c:'#34d399',t:'$718M'},{l:'Y5',v:1675,c:'#34d399',t:'$1.68B'}],130)}</div>
+<div class="note">Business becomes self-funding from Y2 with $70M cumulative cash. By Y5, $1.68B cumulative — zero further external capital needed.</div>`,
+
+`<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px">
+<thead><tr><th style="padding:6px 8px;text-align:left;color:var(--dim);font-size:9px;letter-spacing:.6px;text-transform:uppercase;border-bottom:1px solid var(--bdr)"></th>
+<th style="padding:6px 8px;text-align:right;color:var(--gold);font-size:9px;letter-spacing:.6px;text-transform:uppercase;border-bottom:1px solid var(--bdr)">Year 1</th>
+<th style="padding:6px 8px;text-align:right;color:var(--cyan);font-size:9px;letter-spacing:.6px;text-transform:uppercase;border-bottom:1px solid var(--bdr)">Year 2</th>
+<th style="padding:6px 8px;text-align:right;color:var(--cyan);font-size:9px;letter-spacing:.6px;text-transform:uppercase;border-bottom:1px solid var(--bdr)">Year 3</th>
+<th style="padding:6px 8px;text-align:right;color:var(--grn);font-size:9px;letter-spacing:.6px;text-transform:uppercase;border-bottom:1px solid var(--bdr)">Year 4</th>
+<th style="padding:6px 8px;text-align:right;color:var(--grn);font-size:9px;letter-spacing:.6px;text-transform:uppercase;border-bottom:1px solid var(--bdr)">Year 5</th></tr></thead>
+<tbody>${[['Revenue','$40.1M','$80.2M','$240.5M','$721.4M','$1,443M'],['EBITDA','$25.3M','$66.0M','$207.3M','$647.4M','$1,261M'],['Net Income','$18.7M','$53.0M','$169.9M','$539.5M','$1,041M'],['EBITDA Margin','63%','82%','86%','90%','87%'],['Cumul. Cash','$24.1M','$69.6M','$216.3M','$717.7M','$1,675M'],['Jurisdictions','3+','5','7+','8+','8+'],['Monthly Dep.','$3.5M','$7.0M','$21.0M','$63.0M','$126.0M']].map(r=>`<tr>${r.map((c,i)=>`<td style="padding:6px 8px;${i===0?'color:var(--dim);font-family:var(--f)':'text-align:right;font-family:var(--m);color:var(--wht)'};border-bottom:1px solid rgba(30,42,69,.5)">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+<div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<div style="padding:12px;background:var(--gd);border-radius:10px;text-align:center"><div style="font-size:9px;color:var(--dim);letter-spacing:.6px;text-transform:uppercase">DCF Enterprise Value</div><div style="font-size:11px;color:var(--gold);font-weight:600;margin-top:4px">$1.34B at 25% WACC · 3% terminal growth</div></div>
+<div style="padding:12px;background:var(--grd);border-radius:10px;text-align:center"><div style="font-size:9px;color:var(--dim);letter-spacing:.6px;text-transform:uppercase">Investor Returns ($25M)</div><div style="font-size:11px;color:var(--grn);font-weight:600;margin-top:4px">53.5x MOIC · 121.7% IRR</div></div></div>`];
+
+function setTJ(i){document.querySelectorAll('#trajTabs .tab').forEach((t,j)=>t.classList.toggle('on',j===i));document.getElementById('trajC').innerHTML=TJ[i]}
+document.querySelectorAll('#trajTabs .tab').forEach(t=>t.addEventListener('click',function(){setTJ(parseInt(this.dataset.t))}));setTJ(0);
+
+/* ═══ 5. GTM TABS ═══ */
+const GM=[
+`<p style="font-size:13px;color:var(--cyan);font-weight:600;margin-bottom:12px">Target: 1,000 clients in first 6 months</p>
+<div style="display:flex;flex-direction:column;gap:10px">
+  <div style="display:flex;align-items:start;gap:10px"><div style="font-family:var(--m);font-size:18px;color:var(--gold);font-weight:700;min-width:28px">1</div><div><div style="font-size:13px;color:var(--wht);font-weight:600">Seed the IB Network</div><div style="font-size:12px;color:var(--dim);margin-top:3px;line-height:1.5">Recruit 20-30 established financial educators and community leaders in Nigeria + UAE. Revenue share: 40% of spread. Target: 500 clients from IB channel alone.</div></div></div>
+  <div style="display:flex;align-items:start;gap:10px"><div style="font-family:var(--m);font-size:18px;color:var(--gold);font-weight:700;min-width:28px">2</div><div><div style="font-size:13px;color:var(--wht);font-weight:600">Nigeria Launch Events</div><div style="font-size:12px;color:var(--dim);margin-top:3px;line-height:1.5">Physical seminars in Lagos, Abuja, Port Harcourt, and Kano. Free trading education + live platform demos. Target: 200+ walk-in account openings per city.</div></div></div>
+  <div style="display:flex;align-items:start;gap:10px"><div style="font-family:var(--m);font-size:18px;color:var(--gold);font-weight:700;min-width:28px">3</div><div><div style="font-size:13px;color:var(--wht);font-weight:600">Dubai Activation</div><div style="font-size:12px;color:var(--dim);margin-top:3px;line-height:1.5">DMCC and free zone business communities. Expat trader networks. Target: 150 accounts.</div></div></div>
+  <div style="display:flex;align-items:start;gap:10px"><div style="font-family:var(--m);font-size:18px;color:var(--gold);font-weight:700;min-width:28px">4</div><div><div style="font-size:13px;color:var(--wht);font-weight:600">Social Proof Engine</div><div style="font-size:12px;color:var(--dim);margin-top:3px;line-height:1.5">Withdrawal proofs, success stories, regulatory credentials. Instagram, TikTok, YouTube Shorts from Day 1.</div></div></div>
+  <div style="display:flex;align-items:start;gap:10px"><div style="font-family:var(--m);font-size:18px;color:var(--gold);font-weight:700;min-width:28px">5</div><div><div style="font-size:13px;color:var(--wht);font-weight:600">Referral Bonus</div><div style="font-size:12px;color:var(--dim);margin-top:3px;line-height:1.5">$50 deposit bonus per referred client (funded from spread revenue). Target: 150 organic referrals.</div></div></div>
+</div>`,
+
+`<p style="font-size:13px;color:var(--cyan);font-weight:600;margin-bottom:12px">Scale: Months 6-36</p>
+<div style="display:flex;flex-direction:column;gap:10px">
+  <div style="display:flex;align-items:start;gap:10px"><div style="font-family:var(--m);font-size:18px;color:var(--cyan);font-weight:700;min-width:28px">1</div><div><div style="font-size:13px;color:var(--wht);font-weight:600">IB Network to 500+</div><div style="font-size:12px;color:var(--dim);margin-top:3px;line-height:1.5">Grow from 30 to 500+ active IBs across 8 markets. Each IB averages 200 clients. Self-funded via revenue share.</div></div></div>
+  <div style="display:flex;align-items:start;gap:10px"><div style="font-family:var(--m);font-size:18px;color:var(--cyan);font-weight:700;min-width:28px">2</div><div><div style="font-size:13px;color:var(--wht);font-weight:600">Paid Acquisition</div><div style="font-size:12px;color:var(--dim);margin-top:3px;line-height:1.5">11% of prior-year revenue to Google/Meta, YouTube, African financial content creators.</div></div></div>
+  <div style="display:flex;align-items:start;gap:10px"><div style="font-family:var(--m);font-size:18px;color:var(--cyan);font-weight:700;min-width:28px">3</div><div><div style="font-size:13px;color:var(--wht);font-weight:600">Regional Expansion</div><div style="font-size:12px;color:var(--dim);margin-top:3px;line-height:1.5">Francophone West Africa, East Africa, Southern Africa, LATAM, ASEAN — local payment rails + language support.</div></div></div>
+  <div style="display:flex;align-items:start;gap:10px"><div style="font-family:var(--m);font-size:18px;color:var(--cyan);font-weight:700;min-width:28px">4</div><div><div style="font-size:13px;color:var(--wht);font-weight:600">Product Stickiness</div><div style="font-size:12px;color:var(--dim);margin-top:3px;line-height:1.5">Copy trading, PAMM, social trading. Network effects: traders stay because followers are on the platform.</div></div></div>
+  <div style="display:flex;align-items:start;gap:10px"><div style="font-family:var(--m);font-size:18px;color:var(--cyan);font-weight:700;min-width:28px">5</div><div><div style="font-size:13px;color:var(--wht);font-weight:600">White-Label Partners</div><div style="font-size:12px;color:var(--dim);margin-top:3px;line-height:1.5">Partner with local banks/fintechs. Each brings 5K-20K users without upfront acquisition cost.</div></div></div>
+</div>`,
+
+`<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+  <div class="bx" style="background:var(--gd);padding:16px"><div class="l">IB / Affiliate Network</div><div class="v" style="color:var(--gold)">50-60%</div><div class="s" style="font-size:11px">$0 upfront (revenue share)</div></div>
+  <div class="bx" style="background:var(--cd);padding:16px"><div class="l">Organic / Referral</div><div class="v" style="color:var(--cyan)">15-20%</div><div class="s" style="font-size:11px">$50 referral bonus</div></div>
+  <div class="bx" style="background:var(--grd);padding:16px"><div class="l">Paid Digital</div><div class="v" style="color:var(--grn)">15-20%</div><div class="s" style="font-size:11px">$80-150 CAC</div></div>
+  <div class="bx" style="background:var(--pd);padding:16px"><div class="l">White-Label Partners</div><div class="v" style="color:var(--prp)">5-10%</div><div class="s" style="font-size:11px">$0 (revenue share)</div></div>
+</div>
+<div class="note" style="margin-top:14px;font-size:13px">The IB model is the primary engine — <strong style="color:var(--wht)">over 60% of acquisition is self-funded</strong> through revenue share. No upfront marketing cost. IBs have economic switching costs that lock them into the LT ecosystem.</div>`];
+
+function setGM(i){document.querySelectorAll('#gtmTabs .tab').forEach((t,j)=>t.classList.toggle('on',j===i));document.getElementById('gtmC').innerHTML=GM[i]}
+document.querySelectorAll('#gtmTabs .tab').forEach(t=>t.addEventListener('click',function(){setGM(parseInt(this.dataset.t))}));setGM(0);
+</script>
+</body>
+</html>
